@@ -1,0 +1,111 @@
+/* ============================================================
+   pages.css — Estilos específicos del Home (hero + best-juice)
+   ============================================================ */
+
+/* ============ HERO ============ */
+.hero {
+  /* Altura natural — el sobrante del main se acumula al final
+     (entre best-juice y el footer) y deja la sección arriba. */
+  padding-block: var(--space-5) var(--space-4);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+/* Columna izquierda */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 540px;
+}
+
+.hero__title {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hero__text {
+  font-size: var(--fs-md);
+  color: var(--color-text-soft);
+  max-width: 420px;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Columna derecha — imagen + tarjeta flotante */
+.hero__visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hero__figure {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  max-height: 50vh;
+  object-fit: contain;
+}
+
+/* Posición de las etiquetas flotantes sobre la imagen */
+.tag--top    { top: 12%;  right: 8%; }
+.tag--right  { top: 42%;  right: -4%; }
+.tag--bottom { bottom: 18%; left: 10%; }
+
+/* Tarjeta destacada (precio) sobreposicionada al final */
+.hero__visual .product-card--featured {
+  position: absolute;
+  right: -8px;
+  bottom: 24px;
+}
+
+/* ============ BEST JUICE ============ */
+.best-juice {
+  /* Altura natural; el espacio sobrante en main queda debajo,
+     creando aire entre esta sección y el footer. */
+  padding-block: var(--space-3) var(--space-4);
+}
+
+.section-title {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-4);
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.product-grid > li {
+  flex: 0 1 calc((100% - var(--space-4) * 3) / 4);
+  min-width: 200px;
+  display: flex;
+}
+
+.product-grid > li > .product-card {
+  flex: 1;
+}

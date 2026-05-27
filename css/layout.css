@@ -1,0 +1,110 @@
+/* ============================================================
+   layout.css — Contenedor, header, footer y estructura general
+   ============================================================ */
+
+/* Pantalla completa sin scroll: body es flex column de 100vh
+   y main reparte el espacio entre hero y best-juice. */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-px);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  flex-shrink: 0;
+  background-color: var(--color-bg);
+  padding-block: var(--space-4);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.logo {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+/* ---------- Main nav ---------- */
+.main-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.main-nav__link {
+  display: inline-block;
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.main-nav__link:hover {
+  background-color: var(--color-surface);
+}
+
+.main-nav__link--active {
+  border: 1px solid var(--color-border);
+}
+
+/* ---------- Header actions ---------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  flex-shrink: 0;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.site-footer__brand {
+  font-weight: 800;
+  font-size: var(--fs-lg);
+}
+
+.site-footer__copy {
+  color: var(--color-text-soft);
+  font-size: var(--fs-sm);
+}

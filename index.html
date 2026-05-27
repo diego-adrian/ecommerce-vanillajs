@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jusux — Tienda online de jugos naturales y bebidas frescas." />
+  <title>Jusux — Jugos naturales para tu día</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <!-- Hojas de estilo (se construirán en la Fase 2) -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a href="index.html" class="logo" aria-label="Jusux - Ir al inicio">
+        jusux
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li class="main-nav__item">
+            <a href="#menu" class="main-nav__link main-nav__link--active">Menú</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="#about" class="main-nav__link">Nosotros</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="#specials" class="main-nav__link">Especiales</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="#locations" class="main-nav__link">Ubicaciones</a>
+          </li>
+          <li class="main-nav__item">
+            <a href="#blog" class="main-nav__link">Blog</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" aria-label="Buscar" data-open-search>
+          <img src="assets/icons/search.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <button type="button" class="icon-btn icon-btn--cart" aria-label="Carrito" data-open-cart>
+          <img src="assets/icons/cart.svg" alt="" aria-hidden="true" />
+          <span class="icon-btn__badge" data-cart-badge aria-hidden="true" hidden>0</span>
+        </button>
+
+        <button type="button" class="icon-btn" aria-label="Iniciar sesión" data-open-login>
+          <img src="assets/icons/user.svg" alt="" aria-hidden="true" />
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+
+        <div class="hero__content">
+          <h1 id="hero-title" class="hero__title">
+            Jugos para refrescar<br />tu día
+          </h1>
+
+          <p class="hero__text">
+            Disfruta del verano con jugos y bebidas
+            naturales disponibles en línea.
+          </p>
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" data-add-to-cart data-product-id="0">
+              <img src="assets/icons/cart.svg" alt="" aria-hidden="true" class="btn__icon" />
+              <span>Agregar al carrito</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="hero__figure">
+            <img
+              src="assets/img/main.png"
+              alt="Botella de jugo de naranja con frutas y hojas alrededor"
+              class="hero__img"
+            />
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============ BEST JUICE ============ -->
+    <section class="best-juice" aria-labelledby="best-juice-title">
+      <div class="container">
+
+        <h2 id="best-juice-title" class="section-title">Los jugos mas populares</h2>
+
+        <ul class="product-grid" data-product-grid role="list"></ul>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">jusux</p>
+      <p class="site-footer__copy">
+        © <span id="year">2026</span> Jusux. Proyecto académico USIP 2026-I.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============ SEARCH MODAL ============ -->
+  <div class="search-modal" data-search-modal hidden role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-modal__panel">
+      <header class="search-modal__header">
+        <h2 id="search-title" class="search-modal__title">Buscar productos</h2>
+        <button type="button" class="icon-btn" data-close-overlay aria-label="Cerrar búsqueda">×</button>
+      </header>
+      <div class="search-modal__body">
+        <input
+          type="search"
+          class="search-modal__input"
+          placeholder="¿Qué jugo buscas hoy?"
+          autocomplete="off"
+          data-search-input
+        />
+        <ul class="search-modal__results" data-search-results role="list"></ul>
+        <p class="search-modal__empty" data-search-empty hidden>Sin resultados.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CART DRAWER ============ -->
+  <aside class="cart-drawer" data-cart-drawer hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="cart-drawer__panel">
+      <header class="cart-drawer__header">
+        <h2 id="cart-title" class="cart-drawer__title">Tu carrito</h2>
+        <button type="button" class="icon-btn" data-close-overlay aria-label="Cerrar carrito">×</button>
+      </header>
+
+      <div class="cart-drawer__body">
+        <p class="cart-drawer__empty" data-cart-empty>Tu carrito está vacío.</p>
+        <ul class="cart-drawer__list" data-cart-list role="list"></ul>
+      </div>
+
+      <footer class="cart-drawer__footer">
+        <div class="cart-drawer__total-row">
+          <span>Total</span>
+          <span class="cart-drawer__total" data-cart-total>$0.00</span>
+        </div>
+        <button type="button" class="btn btn--primary cart-drawer__checkout">Checkout</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- ============ LOGIN MODAL ============ -->
+  <div class="login-modal" data-login-modal hidden role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="login-modal__panel">
+      <header class="login-modal__header">
+        <h2 id="login-title" class="login-modal__title">Iniciar sesión</h2>
+        <button type="button" class="icon-btn" data-close-overlay aria-label="Cerrar inicio de sesión">×</button>
+      </header>
+
+      <form class="login-form" data-login-form novalidate>
+        <div class="login-form__field">
+          <label for="login-email" class="login-form__label">Correo electrónico</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            class="login-form__input"
+            placeholder="tucorreo@ejemplo.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="login-form__field">
+          <label for="login-password" class="login-form__label">Contraseña</label>
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            class="login-form__input"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="login-form__row">
+          <label class="login-form__checkbox">
+            <input type="checkbox" name="remember" />
+            <span>Recordarme</span>
+          </label>
+          <a href="#" class="login-form__link">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button type="submit" class="btn btn--primary login-form__submit">
+          Ingresar
+        </button>
+
+        <p class="login-form__footer">
+          ¿No tienes cuenta?
+          <a href="#" class="login-form__link">Regístrate</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/usip.js"></script>
+  <script src="js/array.js"></script>
+</body>
+</html>
