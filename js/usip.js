@@ -28,11 +28,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   async function getData() {
     try {
+      const grid = document.querySelector("[data-product-grid]");
+      if (!grid) return;
+
+      grid.innerHTML = `<p class="loading">Cargando productos...</p>`;
       const response = await fetch(
         "https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita",
       );
       const data = await response.json();
       console.log(data);
+      window._drinks = data.drinks;
+      // --- Estado inicial ---
+      renderizarGridProductos(window._drinks);
     } catch (error) {
       console.error("Error fetching data:", error);
     }

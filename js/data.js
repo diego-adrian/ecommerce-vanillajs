@@ -62,5 +62,5 @@ const PRODUCTOS = [
 ];
 
 function buscarProductoPorId(id) {
-  return PRODUCTOS.find((p) => p.id === Number(id));
+  return window._drinks.find((p) => +p.idDrink === id);
 }

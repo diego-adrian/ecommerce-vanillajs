@@ -51,23 +51,23 @@ const carrito = {
    ------------------------------------------------------------ */
 function renderizarBotonAgregar(producto) {
   return `
-    <button type="button" class="btn-add product-card__add" data-add-id="${producto.id}" aria-label="Agregar ${producto.nombre} al carrito">+</button>
+    <button type="button" class="btn-add product-card__add" data-add-id="${Number(producto.idDrink)}" aria-label="Agregar ${producto.strDrink} al carrito">+</button>
   `;
 }
 
 function renderizarTarjetaProducto(producto) {
-  const estrellas = "★".repeat(producto.rating);
+  const estrellas = "★".repeat(producto.rating ?? 4);
   return `
     <li>
-      <div class="product-card" aria-label="Ver detalle de ${producto.nombre}">
-        <img src="${producto.imagen}" alt="" class="product-card__img" />
+      <div class="product-card" aria-label="Ver detalle de ${producto.strDrink}">
+        <img src="${producto.strDrinkThumb}" alt="" class="product-card__img" />
         <div class="product-card__body">
-          <p class="product-card__label">${producto.nombre}</p>
-          <p class="product-card__price">$${producto.precio.toFixed(2)}</p>
+          <p class="product-card__label">${producto.strDrink}</p>
+          <p class="product-card__price">$${producto?.precio?.toFixed(2) ?? "1000$"}</p>
           <div class="rating" aria-label="Calificación: ${producto.rating} de 5 estrellas">
             <span class="rating__stars" aria-hidden="true">${estrellas}</span>
           </div>
-          <p class="product-card__volume">${producto.volumen_ml} ml</p>
+          <p class="product-card__volume">${producto.strMeasure1} ml</p>
         </div>
         ${renderizarBotonAgregar(producto)}
       </div>
@@ -75,12 +75,12 @@ function renderizarTarjetaProducto(producto) {
   `;
 }
 
-function renderizarGridProductos() {
+function renderizarGridProductos(data) {
   const grid = document.querySelector("[data-product-grid]");
   if (!grid) return;
 
   // El producto id 0 es el del hero, no va en el grid
-  const productosGrid = PRODUCTOS.filter((p) => p.id !== 0);
+  const productosGrid = data.filter((p) => p.id !== 0);
   grid.innerHTML = productosGrid.map(renderizarTarjetaProducto).join("");
 }
 
@@ -103,6 +103,7 @@ function renderizarCarrito() {
   if (!lista || !vacio || !totalEl) return;
 
   const items = carrito.obtenerItems();
+  console.log("Items en carrito:", items);
 
   if (items.length === 0) {
     lista.innerHTML = "";
@@ -119,14 +120,14 @@ function renderizarCarrito() {
       const subtotal = (p.precio * item.cantidad).toFixed(2);
       return `
         <li class="cart-item">
-          <img src="${p.imagen}" alt="" class="cart-item__img" />
+          <img src="${p.strDrinkThumb}" alt="" class="cart-item__img" />
           <div class="cart-item__body">
-            <p class="cart-item__name">${p.nombre}</p>
-            <p class="cart-item__meta">${item.cantidad} × $${p.precio.toFixed(2)}</p>
+            <p class="cart-item__name">${p.strDrink}</p>
+            <p class="cart-item__meta">${item.cantidad} × $${p?.precio?.toFixed(2) ?? 1000}</p>
           </div>
           <div class="cart-item__right">
             <p class="cart-item__subtotal">$${subtotal}</p>
-            <button type="button" class="cart-item__remove" data-remove-id="${p.id}" aria-label="Quitar ${p.nombre}">×</button>
+            <button type="button" class="cart-item__remove" data-remove-id="${p.idDrink}" aria-label="Quitar ${p.strDrink}">×</button>
           </div>
         </li>
       `;
@@ -295,12 +296,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector("[data-cart-list]")?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-remove-id]");
     if (!btn) return;
+    console.log(btn.dataset.removeId, "btn.dataset.removeId");
     carrito.eliminar(Number(btn.dataset.removeId));
     actualizarBadge();
     renderizarCarrito();
   });
 
-  // --- Estado inicial ---
-  renderizarGridProductos();
   actualizarBadge();
 });
