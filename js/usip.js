@@ -36,7 +36,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         "https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita",
       );
       const data = await response.json();
-      console.log(data);
+      const copia = [];
+      const drinks = data.drinks.map((drink) => {
+        drink.precio = Math.round(Math.random() * 100 + 50);
+        drink.volumen_ml = 300;
+        drink.rating = Math.round(Math.random() * 5) + 1;
+        // const copiaDrink = { ...drink, precio: Math.round(Math.random() * 100 + 50), volumen_ml: drink.volumen_ml, rating: drink.rating };
+        // copia.push(copiaDrink);
+        return drink;
+      });
+      console.log("DRINKS====>", drinks);
       window._drinks = data.drinks;
       // --- Estado inicial ---
       renderizarGridProductos(window._drinks);

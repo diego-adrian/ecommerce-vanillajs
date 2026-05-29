@@ -176,9 +176,39 @@ function renderizarResultadosBusqueda(query) {
 /* ------------------------------------------------------------
    Login — handler del submit (pendiente de lógica real)
    ------------------------------------------------------------ */
-function procesarLogin(e) {
-  e.preventDefault();
-  console.log("Procesando login... (esto es un placeholder, no hace nada)");
+async function procesarLogin(e) {
+  try {
+    e.preventDefault();
+    const email = document.getElementById("login-email").value;
+    if (!email) {
+      alert("Por favor ingresa tu correo electrónico.");
+      return;
+    }
+
+    const password = document.getElementById("login-password").value;
+    if (!password) {
+      alert("Por favor ingresa tu contraseña.");
+      return;
+    }
+
+    const remember = document.getElementsByName("remember")[0].checked;
+    console.log("Remember me:", remember);
+    console.log("Procesando login... (esto es un placeholder, no hace nada)");
+    const credentials = { username: email, password };
+
+    const response = await fetch("https://fakestoreapi.com/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(credentials),
+    });
+
+    const user = await response.json();
+
+    return "SUCCESS";
+  } catch (error) {
+    return "ERROR";
+  }
+
   // TODO: implementar autenticación
 }
 
@@ -200,6 +230,10 @@ function cerrarOverlay(el) {
   }, 250);
 }
 
+function resetLoginForm() {
+  const form = document.querySelector("[data-login-form]");
+  if (form) form.reset();
+}
 /* ------------------------------------------------------------
    Wiring de eventos
    ------------------------------------------------------------ */
@@ -226,9 +260,19 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Submit del login ---
   document
     .querySelector("[data-login-form]")
-    ?.addEventListener("submit", (e) => {
-      procesarLogin(e);
-      cerrarOverlay(loginModal);
+    ?.addEventListener("submit", async (e) => {
+      const resultado = await procesarLogin(e);
+      if (resultado === "OK") {
+        resetLoginForm();
+        cerrarOverlay(loginModal);
+      } else if (resultado === "ERROR") {
+        // Quedamos en el modal para que el usuario pueda intentar de nuevo
+        console.error("Login fallido");
+        resetLoginForm();
+        cerrarOverlay(loginModal);
+      } else {
+        console.log("Resultado del login:", resultado);
+      }
     });
 
   // --- Filtrado en vivo del search ---
