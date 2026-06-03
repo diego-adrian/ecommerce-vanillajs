@@ -59,6 +59,14 @@ const PRODUCTOS = [
     rating: 5,
     imagen: "assets/img/juice-4.svg",
   },
+  {
+    id: 7,
+    nombre: "Jugo de Piña",
+    precio: 118.23,
+    volumen_ml: 300,
+    rating: 5,
+    imagen: "assets/img/juice-4.svg",
+  },
 ];
 
 function buscarProductoPorId(id) {
